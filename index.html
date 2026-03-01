@@ -22,6 +22,15 @@
         <form id="taskForm" class="task-form">
           <label>
             <span>任务名称</span>
+
+        <h1>Todo List</h1>
+        <p>本地存储 · 多端可用 · 支持 Termux 浏览器访问</p>
+      </header>
+
+      <section class="task-form-section card">
+        <h2>创建任务</h2>
+        <form id="taskForm" class="task-form">
+          <label>
             <input
               id="taskTitle"
               name="title"
@@ -34,6 +43,8 @@
 
           <label>
             <span>重要程度（1-5）</span>
+
+            
             <select id="taskPriority" name="priority" required>
               <option value="1">1 - 最低</option>
               <option value="2">2</option>
@@ -52,7 +63,7 @@
           </label>
 
           <label>
-            <span>任务状态</span>
+    <span>任务状态</span>
             <select id="taskStatus" name="status" required>
               <option value="todo">未开始</option>
               <option value="doing">进行中</option>
