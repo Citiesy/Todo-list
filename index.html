@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <p class="eyebrow">Personal Workflow</p>
+        <h1>Todo List</h1>
+        <p class="subtitle">本地存储 · 多端可用 · 支持 Termux 浏览器访问</p>
+      </header>
+
+      <section class="task-form-section card">
+        <div class="section-head">
+          <h2>创建任务</h2>
+          <p>聚焦关键事项，清晰规划优先级与周期。</p>
+        </div>
+        <form id="taskForm" class="task-form">
+          <label>
+            <span>任务名称</span>
+            <input
+              id="taskTitle"
+              name="title"
+              type="text"
+              maxlength="60"
+              required
+              placeholder="例如：完成周报"
+            />
+          </label>
+
+          <label>
+            <span>重要程度（1-5）</span>
+            <select id="taskPriority" name="priority" required>
+              <option value="1">1 - 最低</option>
+              <option value="2">2</option>
+              <option value="3" selected>3 - 中等</option>
+              <option value="4">4</option>
+              <option value="5">5 - 最高</option>
+            </select>
+          </label>
+
+          <label>
+            <span>任务类型</span>
+            <select id="taskType" name="type" required>
+              <option value="short">短期任务</option>
+              <option value="long">长期任务</option>
+            </select>
+          </label>
+
+          <label>
+            <span>任务状态</span>
+            <select id="taskStatus" name="status" required>
+              <option value="todo">未开始</option>
+              <option value="doing">进行中</option>
+              <option value="done">已完成</option>
+            </select>
+          </label>
+
+          <button type="submit">添加任务</button>
+        </form>
+      </section>
+
+      <section class="filter-section card">
+        <div class="section-head">
+          <h2>任务看板</h2>
+          <p>按状态快速切换，保持执行节奏。</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="任务状态筛选">
+          <button class="tab active" data-filter="all" role="tab" aria-selected="true">全部</button>
+          <button class="tab" data-filter="todo" role="tab" aria-selected="false">未开始</button>
+          <button class="tab" data-filter="doing" role="tab" aria-selected="false">进行中</button>
+          <button class="tab" data-filter="done" role="tab" aria-selected="false">已完成</button>
+        </div>
+      </section>
+
+      <section class="task-list-section card">
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        <p id="emptyText" class="empty-text">暂无任务，请先添加。</p>
+      </section>
+    </main>
+
+    <template id="taskItemTemplate">
+      <li class="task-item">
+        <div class="task-main">
+          <h3 class="task-title"></h3>
+          <div class="meta-row">
+            <span class="badge priority"></span>
+            <span class="badge type"></span>
+            <span class="badge status"></span>
+          </div>
+        </div>
+        <div class="task-actions">
+          <label>
+            <span>状态</span>
+            <select class="status-select" aria-label="更新任务状态">
+              <option value="todo">未开始</option>
+              <option value="doing">进行中</option>
+              <option value="done">已完成</option>
+            </select>
+          </label>
+          <button class="delete-btn" type="button">删除</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
